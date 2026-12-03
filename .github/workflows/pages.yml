@@ -25,7 +25,7 @@ jobs:
       - name: Saml sitets filer
         run: |
           mkdir dist
-          cp index.html styles.css main.js dist/
+          cp -r index.html styles.css main.js assets dist/
           touch dist/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

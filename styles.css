@@ -3,6 +3,10 @@
    Farver og typografi styres fra variablerne herunder.
    ========================================================== */
 
+/* Lokalt hostede skrifttyper (variable fonts, latin) */
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 :root {
   /* Brandfarver (fra OverSight-logo og eksisterende site) */
   --navy-900: #0B1424;
@@ -62,7 +66,6 @@ blockquote { margin: 0; }
 .theme-dark  { background: var(--navy-800); color: #D5DDE8; }
 .theme-dark h1, .theme-dark h2, .theme-dark h3 { color: var(--white); }
 .theme-light { background: var(--white); }
-.theme-ivory { background: var(--ivory); }
 .theme-sage  { background: var(--sage-50); }
 
 .section { padding-block: var(--section-y); position: relative; }
@@ -165,34 +168,64 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .compare-item figcaption strong { font-family: var(--font-head); font-size: 1.1rem; }
 .compare-item figcaption span { color: var(--ink-soft); font-size: .95rem; }
 .compare-arrow { align-self: center; color: var(--teal-600); }
-.bridge {
-  margin: clamp(3rem, 6vw, 4.5rem) 0 0; font-family: var(--font-head); font-weight: 700;
-  font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.3; letter-spacing: -.015em; max-width: 30ch;
-  padding-left: 1.5rem; border-left: 3px solid var(--teal-500);
+/* ---------- Citat / nøglesætning (én fælles stil) ---------- */
+.quote {
+  margin: 2.5rem 0 0; padding-left: 1.5rem; border-left: 3px solid var(--teal-500);
+  font-family: var(--font-head); font-weight: 700; font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.3; letter-spacing: -.015em; color: var(--navy-800); max-width: 30ch;
 }
+.quote p { margin: 0; }
+.theme-dark .quote { color: var(--white); border-left-color: var(--teal-400); }
+.prose > .quote { margin-block: 2rem; }
+.prose > .quote:last-child { margin-bottom: 0; }
+.section > .container > .quote { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.quote-lg { font-size: clamp(1.5rem, 3vw, 2.25rem); max-width: 32ch; }
 
 /* ---------- Split-layout ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
 
 /* ---------- 03 Filosofien ---------- */
-.pull { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #CFE0DA; }
-.pull p { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.4rem, 2.5vw, 1.85rem); line-height: 1.25; letter-spacing: -.015em; color: var(--navy-800); }
 .structure { display: flex; flex-direction: column; }
-.tier { border-radius: var(--radius); padding: 1.35rem 1.5rem; display: flex; flex-direction: column; gap: .3rem; }
+.tier { border-radius: var(--radius); padding: 1.35rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.tier > div { display: flex; flex-direction: column; gap: .3rem; }
 .tier strong { font-family: var(--font-head); font-size: 1.2rem; }
 .tier span { font-size: .9rem; letter-spacing: .02em; }
 .tier-top { background: var(--navy-800); color: var(--white); }
 .tier-top span { color: var(--teal-300); }
+.tier-top .tier-flag { color: var(--navy-900); }
 .tier-bottom { background: var(--teal-600); color: var(--white); }
 .tier-bottom span { color: #CDEBE5; }
 .tier-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; height: 26px; }
-.tier-links i { justify-self: center; width: 1.5px; height: 100%; background: #9DBFB7; }
+.tier-links i { justify-self: center; width: 1.5px; height: 100%; background: #9DBFB7; position: relative; }
+.tier-flag {
+  font-size: .8rem; font-weight: 600; color: var(--navy-900); background: var(--amber);
+  padding: .35rem .7rem; border-radius: 999px; white-space: nowrap; opacity: 0; transform: translateY(4px);
+}
 .areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
 .areas li {
   background: var(--white); border: 1px solid #CFE3DD; border-radius: 10px; padding: 1rem .5rem;
   display: flex; flex-direction: column; align-items: center; gap: .5rem; font-weight: 600; font-size: .92rem; color: var(--navy-800);
 }
-.areas svg { width: 30px; height: 30px; color: var(--teal-600); background: var(--teal-100); border-radius: 50%; padding: 5px; }
+.area-ic { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--teal-100); display: grid; place-items: center; }
+.area-ic svg { width: 20px; height: 20px; color: var(--teal-600); }
+.area-ic i { position: absolute; right: -2px; bottom: -2px; width: 11px; height: 11px; border-radius: 50%; background: var(--teal-400); border: 2px solid var(--white); }
+.areas li { transition: border-color .4s, background-color .4s; }
+
+/* Afvigelsen finder vej til den centrale kontrol (afspilles, når diagrammet kommer i syne) */
+.structure.is-visible .is-flagged { animation: flag-area .5s ease 1s forwards; }
+.structure.is-visible .is-flagged .area-ic i { animation: flag-dot .5s ease 1s forwards; }
+.structure.is-visible .is-signal::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 9px; height: 9px; margin-left: -4.5px;
+  border-radius: 50%; background: var(--amber); opacity: 0;
+  animation: signal-up .8s ease-in 1.5s forwards;
+}
+.structure.is-visible .is-signal { animation: flag-line .3s ease 1.5s forwards; }
+.structure.is-visible .tier-flag { animation: flag-in .4s ease 2.3s forwards; }
+@keyframes flag-area { to { border-color: var(--amber); background: #FCF4E6; } }
+@keyframes flag-dot { to { background: var(--amber); } }
+@keyframes flag-line { to { background: var(--amber); } }
+@keyframes signal-up { 0% { opacity: 1; bottom: 0; } 100% { opacity: 0; bottom: 100%; } }
+@keyframes flag-in { to { opacity: 1; transform: none; } }
 
 /* ---------- 04 Principperne ---------- */
 .principles { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
@@ -201,26 +234,30 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
   border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-content: start;
 }
 .principle:nth-child(even) { padding-left: clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--line); }
-.principle-icon { grid-row: span 3; width: 56px; height: 56px; border-radius: 14px; background: var(--sage-50); display: grid; place-items: center; }
-.principle-icon svg { width: 32px; height: 32px; fill: none; stroke: var(--navy-800); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.principle-icon .ic-accent { stroke: var(--teal-500); }
-.principle-icon .ic-warn { stroke: var(--amber); fill: var(--amber); }
+.principle-icon { grid-row: span 3; width: 80px; height: 80px; border-radius: 20px; background: var(--sage-50); }
+.principle-icon svg { width: 80px; height: 80px; }
+.pi-person { color: var(--teal-600); }
+.pi-dim { opacity: .35; }
+.pi-ring { fill: var(--teal-100); }
+.pi-ok { fill: var(--teal-400); stroke: var(--sage-50); stroke-width: 2.5; }
+.pi-warn { fill: var(--amber); stroke: var(--sage-50); stroke-width: 2.5; }
+.pi-warn-ring { fill: #FCF0DA; stroke: var(--amber); stroke-width: 1.5; }
+.pi-tick { fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pi-line { fill: none; stroke: var(--navy-800); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .5; }
+.pi-box { fill: var(--white); stroke: var(--teal-500); stroke-width: 2; }
 .principle-no { font-family: var(--font-head); font-weight: 700; font-size: .85rem; color: var(--teal-600); letter-spacing: .05em; margin-bottom: .35rem; }
 .principle h3 { margin-bottom: .6rem; }
 .principle p { color: var(--ink-soft); max-width: 42ch; }
 
 /* ---------- 05 Eksempel ---------- */
 .split-example { align-items: start; }
-.statement { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.3rem, 2.3vw, 1.7rem); line-height: 1.25; letter-spacing: -.015em; color: var(--navy-800); margin-top: 2rem; }
-.statement span { color: var(--teal-600); }
-.statement-light { color: var(--white); margin: 1.75rem 0 2rem; }
 
 .dash { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.25rem, 3vw, 1.75rem); box-shadow: 0 24px 48px -28px rgba(16,27,48,.28); }
 .dash-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
 .dash-title { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; margin: 0; }
 .dash-title span { color: var(--ink-soft); font-weight: 600; }
 .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 0; }
-.dash-stats div { background: var(--ivory); border-radius: 10px; padding: .9rem 1rem; display: flex; flex-direction: column-reverse; }
+.dash-stats div { background: var(--sage-50); border-radius: 10px; padding: .9rem 1rem; display: flex; flex-direction: column-reverse; }
 .dash-stats dt { font-size: .8rem; color: var(--ink-soft); }
 .dash-stats dd { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.9rem; line-height: 1.1; }
 .dash-stats .is-ok dd { color: var(--teal-600); }
@@ -239,7 +276,6 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .status.ok { color: var(--teal-600); } .status.ok::before { background: var(--teal-400); }
 .status.warn { color: var(--amber-ink); } .status.warn::before { background: var(--amber); }
 .status.alert { color: var(--red-ink); } .status.alert::before { background: var(--red); }
-.row-warn td, .row-alert td { background: linear-gradient(90deg, transparent, transparent); }
 .note { font-size: .8rem; color: var(--ink-soft); margin: 1rem 0 0; font-style: italic; }
 
 /* ---------- 06 Værdien ---------- */
@@ -263,9 +299,6 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .shift-legend { display: flex; gap: 1.5rem; font-size: .85rem; margin-top: .5rem; }
 .shift-legend span { display: inline-flex; align-items: center; gap: .45rem; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.closing-quote { margin-top: clamp(3.5rem, 7vw, 5.5rem); text-align: center; }
-.closing-quote p { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.25; letter-spacing: -.02em; max-width: 30ch; margin-inline: auto; color: var(--navy-800); }
-.closing-quote em { font-style: normal; color: var(--teal-600); }
 
 /* ---------- 07 Produktbro ---------- */
 .product { background: var(--navy-800); }
@@ -296,6 +329,9 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .footer-nav a:hover { color: var(--white); }
 .footer-bottom { padding-top: 1.5rem; font-size: .85rem; color: #93A1B5; }
 
+/* ---------- Fast knap på mobil ---------- */
+.mobile-cta { display: none; }
+
 /* ---------- Scroll-animation ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
@@ -305,6 +341,9 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .shift-bar span { width: var(--w); }
+  .is-flagged { border-color: var(--amber) !important; background: #FCF4E6 !important; }
+  .is-flagged .area-ic i, .is-signal { background: var(--amber) !important; }
+  .tier-flag { opacity: 1; transform: none; }
 }
 
 /* ---------- Tablet ---------- */
@@ -335,7 +374,26 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 
 /* ---------- Mobil ---------- */
 @media (max-width: 640px) {
+  :root { --section-y: 3.75rem; }
   body { font-size: 1rem; }
+  .hero { padding-top: calc(var(--header-h) + 2.5rem); }
+  .hero-grid { gap: 1.5rem; padding-bottom: 3rem; }
+  .hero-figure { max-width: 280px; }
+  .legend { font-size: .78rem; gap: 1rem; }
+  .compare-item { padding: 1rem; }
+  .compare-item svg { max-width: 230px; }
+  .quote { padding-left: 1rem; }
+  .tier-flag { font-size: .75rem; }
+
+  .mobile-cta {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: .75rem var(--gutter) calc(.75rem + env(safe-area-inset-bottom));
+    background: rgba(16,27,48,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--navy-600);
+    transform: translateY(110%); transition: transform .3s ease;
+  }
+  .mobile-cta.is-shown { transform: none; }
+  .mobile-cta .btn { width: 100%; }
+  .site-footer { padding-bottom: 6rem; }
   .principles { grid-template-columns: 1fr; }
   .principle, .principle:nth-child(even) { padding-left: 0; padding-right: 0; border-left: 0; }
   .principle { grid-template-columns: 1fr; }
@@ -346,5 +404,4 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
   .dash-stats dd { font-size: 1.5rem; }
   .dash-stats div { padding: .75rem; }
   .btn-row .btn { flex: 1 1 100%; }
-  .bridge { padding-left: 1rem; }
 }

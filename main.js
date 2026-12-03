@@ -60,3 +60,26 @@ const navIO = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 sections.forEach((s) => navIO.observe(s));
+
+// Fast "Book en samtale"-knap på mobil: vises efter hero, skjules ved kontaktsektionen
+const mobileCta = document.querySelector("[data-mobile-cta]");
+const hero = document.querySelector("[data-hero]");
+const contact = document.querySelector("[data-contact]");
+if (mobileCta && hero && contact) {
+  const state = { heroVisible: true, contactVisible: false };
+  const update = () => {
+    const show = !state.heroVisible && !state.contactVisible;
+    mobileCta.classList.toggle("is-shown", show);
+    mobileCta.setAttribute("aria-hidden", String(!show));
+    mobileCta.querySelector("a").tabIndex = show ? 0 : -1;
+  };
+  const ctaIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.target === hero) state.heroVisible = entry.isIntersecting;
+      if (entry.target === contact) state.contactVisible = entry.isIntersecting;
+    });
+    update();
+  });
+  ctaIO.observe(hero);
+  ctaIO.observe(contact);
+}
