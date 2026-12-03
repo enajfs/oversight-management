@@ -1,6 +1,6 @@
 # Oversight Management – landing page (DA)
 
-Statisk landing page. Ingen build-trin. Deployes via Cloudflare Pages ved hvert push til `main`.
+Statisk landing page. Ingen build-trin. Deployes til GitHub Pages ved hvert push til `main`.
 
 ## Filer
 - `index.html` – alt indhold og alle sektioner (01 Hero … 08 Kontakt), markeret med kommentarer
