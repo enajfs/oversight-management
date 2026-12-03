@@ -6,11 +6,13 @@ Statisk landing page. Ingen build-trin. Deployes via Cloudflare Pages ved hvert 
 - `index.html` – alt indhold og alle sektioner (01 Hero … 08 Kontakt), markeret med kommentarer
 - `styles.css` – farver, typografi og spacing styres af variablerne i `:root` øverst
 - `main.js` – menu, scroll-effekter og `LINKS` (booking- og produkt-URL)
-- `_headers` – Cloudflare-headers. `X-Robots-Tag: noindex` holder siden ude af Google, mens den er midlertidig. Fjern linjen ved lancering.
+- `_headers` – bruges kun, hvis siden senere flyttes til Cloudflare Pages
 
 ## Deploy
-GitHub Actions (`.github/workflows/deploy.yml`) deployer til Cloudflare Pages-projektet `oversight-management` ved hvert push til `main`.
-Kræver to repository secrets: `CLOUDFLARE_API_TOKEN` (rettighed: Cloudflare Pages – Edit) og `CLOUDFLARE_ACCOUNT_ID`.
+GitHub Actions (`.github/workflows/pages.yml`) deployer til GitHub Pages ved hvert push til `main`:
+https://enajfs.github.io/oversight-management/
+
+`<meta name="robots" content="noindex">` i `index.html` holder den midlertidige side ude af Google. Fjern den ved lancering.
 
 ## Åbne punkter før lancering
 - Booking-link og produkt-URL i `main.js`
