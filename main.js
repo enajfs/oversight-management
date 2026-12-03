@@ -38,7 +38,9 @@ toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expande
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-// Fade-in af indhold
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Fade-in af indhold: afspilles én gang, så tekst står roligt, når man scroller tilbage og genlæser
 const revealIO = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -82,4 +84,34 @@ if (mobileCta && hero && contact) {
   });
   ctaIO.observe(hero);
   ctaIO.observe(contact);
+}
+
+// Gentagne animationer: forklarende figurer ([data-replay]) afspilles igen ved hvert besøg.
+// Hysterese: figuren starter, når mindst 30 % er synlig, og nulstilles først, når den er HELT ude af syne.
+// Små scrollbevægelser genstarter derfor aldrig en animation midt i afspilningen.
+const replayEls = document.querySelectorAll("[data-replay]");
+if (reduceMotion) {
+  replayEls.forEach((el) => el.classList.add("is-playing")); // CSS viser slutbilledet uden bevægelse
+} else {
+  const replayIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const el = entry.target;
+      const enoughVisible = entry.intersectionRatio >= 0.3 ||
+        entry.intersectionRect.height >= window.innerHeight * 0.5; // høje figurer på små skærme
+      if (entry.isIntersecting && enoughVisible) {
+        el.classList.add("is-playing");
+      } else if (!entry.isIntersecting) {
+        el.classList.remove("is-playing");
+      }
+    });
+  }, { threshold: [0, 0.3, 0.5] });
+  replayEls.forEach((el) => replayIO.observe(el));
+}
+
+// Pause hero-illustrationens løbende animationer, når hero er ude af syne
+if (hero) {
+  const heroIO = new IntersectionObserver(([entry]) => {
+    hero.classList.toggle("is-offscreen", !entry.isIntersecting);
+  });
+  heroIO.observe(hero);
 }
