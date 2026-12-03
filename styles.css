@@ -337,8 +337,10 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .mobile-cta { display: none; }
 
 /* ---------- Scroll-animation ---------- */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+/* Elementer glider ind i scrollretningen og nulstilles uden animation, når de er helt ude af syne */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: none; }
+.js .reveal.from-above { transform: translateY(-18px); }
+.js .reveal.is-visible { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

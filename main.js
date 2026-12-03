@@ -40,16 +40,29 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(fa
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Fade-in af indhold: afspilles én gang, så tekst står roligt, når man scroller tilbage og genlæser
-const revealIO = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("is-visible");
-      revealIO.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-document.querySelectorAll(".reveal").forEach((el) => revealIO.observe(el));
+// Fade-in af indhold: afspilles hver gang et element kommer i syne, i begge scrollretninger.
+// Hysterese: et element vises, når 15 % er synligt, og nulstilles først, når det er HELT ude af syne,
+// så små scrollbevægelser aldrig genstarter en overgang. Nulstillingen sker uden animation (se styles.css).
+// Retning: et element, der forlod skærmen opad, glider ind ovenfra, når man scroller tilbage op.
+const revealEls = document.querySelectorAll(".reveal");
+if (reduceMotion) {
+  revealEls.forEach((el) => el.classList.add("is-visible"));
+} else {
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const el = entry.target;
+      const enoughVisible = entry.intersectionRatio >= 0.15 ||
+        entry.intersectionRect.height >= window.innerHeight * 0.25; // høje tekstblokke
+      if (entry.isIntersecting && enoughVisible) {
+        el.classList.add("is-visible");
+      } else if (!entry.isIntersecting) {
+        el.classList.remove("is-visible");
+        el.classList.toggle("from-above", entry.boundingClientRect.bottom <= 0);
+      }
+    });
+  }, { threshold: [0, 0.15] });
+  revealEls.forEach((el) => revealIO.observe(el));
+}
 
 // Markér aktiv sektion i menuen
 const navLinks = [...document.querySelectorAll(".main-nav ul a")];
