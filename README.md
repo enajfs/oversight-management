@@ -7,6 +7,8 @@ Statisk landing page. Ingen build-trin. Deployes til GitHub Pages ved hvert push
 - `styles.css` – farver, typografi og spacing styres af variablerne i `:root` øverst
 - `main.js` – menu, scroll-effekter og `LINKS` (booking- og produkt-URL)
 - `assets/fonts/` – Manrope og Inter, hostet lokalt (ingen Google Fonts, GDPR-venligt)
+- `assets/logo/` – officielle OverSight-logofiler (mørk version på navy) og logomanual (`README-logo.md`). Logoet må ikke genskrives med en skrifttype.
+- `favicon.ico` – officielt favicon
 - `assets/og.png` – delingsbillede (1200×630) til LinkedIn, Slack og e-mail
 - `_headers` – bruges kun, hvis siden senere flyttes til Cloudflare Pages
 

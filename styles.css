@@ -123,9 +123,8 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .site-header.is-scrolled { background: rgba(16,27,48,.94); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--white); }
-.brand-mark { width: 34px; height: 34px; flex: none; }
-.brand-text { font-family: var(--font-head); font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; display: flex; flex-direction: column; line-height: 1; }
-.brand-sub { font-family: var(--font-body); font-weight: 500; font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--teal-300); margin-top: .3rem; }
+/* Officielt OverSight-logo (mørk version på navy). Højden styrer størrelsen; min. 125 px bred jf. logomanualen */
+.brand-logo { display: block; height: 30px; width: auto; }
 
 .main-nav { display: flex; align-items: center; gap: 2rem; }
 .main-nav ul { display: flex; gap: 1.75rem; }
@@ -309,7 +308,7 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 .product h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 800; margin-bottom: 1.5rem; }
 .app-panel { background: var(--navy-700); border: 1px solid var(--navy-600); border-radius: 18px; padding: clamp(1.5rem, 3vw, 2rem); }
 .app-head { display: flex; align-items: center; gap: .9rem; padding-bottom: 1.25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--navy-600); }
-.app-head .brand-mark { width: 40px; height: 40px; }
+.app-logo { display: block; height: 26px; width: auto; margin-bottom: .45rem; }
 .app-head strong { display: block; font-family: var(--font-head); font-size: 1.2rem; color: var(--white); }
 .app-head span { font-size: .88rem; color: #93A1B5; }
 .app-list { display: grid; gap: .6rem; }
@@ -327,7 +326,7 @@ h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
 /* ---------- Sidefod ---------- */
 .site-footer { padding-block: 3.5rem 2rem; }
 .footer-grid { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding-bottom: 2.5rem; border-bottom: 1px solid var(--navy-600); }
-.footer-brand p { margin-top: 1rem; color: #93A1B5; font-size: .95rem; }
+.footer-brand p { margin-top: 1.1rem; color: #93A1B5; font-size: .95rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; }
 .footer-nav a { text-decoration: none; color: #C2CDDB; font-size: .95rem; }
 .footer-nav a:hover { color: var(--white); }
