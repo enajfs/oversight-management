@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OverSight wordmark exploration</title>
+<meta name="robots" content="noindex">
+<style>
+/* VOICE: calm design review, the wordmarks do the talking
+   IDEA: a type specimen sheet, one concept per sheet
+   PICTURE: each wordmark large on light, then on navy, then at real header size
+   COLOUR and TYPE: OverSight navy, cream and teal; Inter for text, Manrope for headings
+   LAYOUT: reference row, four concept sheets, side-by-side size test, recommendation */
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --navy: #101B30; --navy-2: #1D2940; --cream: #F4F3EF; --teal: #3F7F76; --teal-l: #66ABA0;
+  --ink: #101B30; --soft: #4A566B; --line: #E2E4E0; --bg: #FAFAF8;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Inter", system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: "Manrope", "Inter", sans-serif; letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0 0 .9em; } p:last-child { margin-bottom: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+
+header.top { background: var(--navy); color: #C9D2DE; padding: 56px 0 48px; }
+header.top h1 { color: #fff; font-size: clamp(32px, 4.4vw, 48px); font-weight: 800; }
+header.top p { max-width: 62ch; margin-top: 14px; font-size: 17px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 14px; }
+.toc a { color: var(--teal-l); text-decoration: none; font-weight: 600; }
+.toc a:hover { color: #fff; }
+
+section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+.label { font-size: 13px; font-weight: 600; color: var(--teal); margin-bottom: 8px; }
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px; align-items: start; }
+.sheet h2 { font-size: clamp(30px, 3.4vw, 40px); font-weight: 800; margin-bottom: 6px; }
+.sheet .dir { font-weight: 600; color: var(--soft); margin-bottom: 18px; }
+dl { margin: 0; display: grid; gap: 14px; }
+dt { font-size: 13px; font-weight: 700; color: var(--ink); }
+dd { margin: 2px 0 0; color: var(--soft); font-size: 15px; }
+
+.stage { display: grid; gap: 10px; }
+.tile { border-radius: 14px; display: grid; place-items: center; padding: clamp(26px, 4vw, 48px) clamp(20px, 4vw, 44px); }
+.tile img { display: block; width: 100%; height: auto; max-height: 120px; object-fit: contain; }
+.tile.light { background: #fff; border: 1px solid var(--line); }
+.tile.dark { background: var(--navy); }
+.tile.lock img { max-height: 70px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; padding: 18px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.sizes img { display: block; width: auto; }
+.sizes span { font-size: 12px; color: var(--soft); display: block; margin-top: 4px; }
+
+.ref { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.ref .tile img { max-height: 70px; }
+
+.compare { display: grid; gap: 8px; margin-top: 22px; }
+.bar { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; align-items: stretch; }
+.bar > div { border-radius: 10px; display: flex; align-items: center; padding: 14px 18px; }
+.bar .n { font-weight: 700; font-size: 14px; padding-left: 0; }
+.bar .nav { background: var(--navy); }
+.bar .nav img { height: 28px; width: auto; }
+.bar .lt { background: #fff; border: 1px solid var(--line); }
+.bar .lt img { height: 20px; width: auto; }
+
+.rec { background: var(--navy); color: #C9D2DE; border-bottom: 0; }
+.rec h2 { color: #fff; font-size: clamp(30px, 3.4vw, 40px); font-weight: 800; }
+.rec h3 { color: #fff; font-size: 19px; margin: 28px 0 10px; }
+.rec ol, .rec ul { margin: 0; padding-left: 1.2em; }
+.rec li { margin-bottom: 8px; }
+.rec .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; margin-top: 24px; }
+.rec .tile { margin-top: 24px; }
+.rec .tile img { max-height: 90px; }
+.note { font-size: 13px; color: var(--soft); }
+.rec .note { color: #93A1B5; }
+footer { padding: 28px 0 48px; }
+
+@media (max-width: 860px) {
+  .sheet, .rec .grid { grid-template-columns: 1fr; gap: 24px; }
+  .bar { grid-template-columns: 1fr; }
+  .bar .n { padding: 6px 0 0; }
+}
+@media (max-width: 520px) {
+  .pair, .ref { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>OverSight wordmark exploration</h1>
+    <p>Four typographic directions for the word "OverSight". The existing symbol is unchanged and used as-is in every lockup. All wordmarks are outlined vector paths, with no font dependencies.</p>
+    <nav class="toc" aria-label="Concepts">
+      <a href="#current">Current</a><a href="#fundament">1 Fundament</a><a href="#struktur">2 Struktur</a><a href="#signatur">3 Signatur</a><a href="#rolig">4 Rolig</a><a href="#compare">Side by side</a><a href="#recommendation">Recommendation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="current">
+    <div class="wrap">
+      <p class="label">Reference</p>
+      <h2 style="font-size:28px;font-weight:800">Current wordmark</h2>
+      <p style="color:var(--soft);max-width:70ch;margin-top:8px">A neutral geometric grotesk. It is clean and readable, but nothing in the letterforms is specific to OverSight. Set it in a different font and the identity would barely change.</p>
+      <div class="ref">
+        <div class="tile light"><img src="current/lockup-light.svg" alt="Current OverSight logo on light background"></div>
+        <div class="tile dark"><img src="current/lockup-dark.svg" alt="Current OverSight logo on navy background"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fundament">
+    <div class="wrap sheet">
+      <div>
+        <p class="label">Concept 1 · Professional and authoritative</p>
+        <h2>Fundament</h2>
+        <p class="dir">A display serif with full capitals O and S, and the rest of the word in small caps.</p>
+        <dl>
+          <div><dt>Direction</dt><dd>The tone of a well-run institution: a law firm, a board report, an annual review. It looks settled rather than new.</dd></div>
+          <div><dt>What makes it distinctive</dt><dd>The two capitals stand at full height, and "ver" and "ight" sit as small caps. The small caps are taken from a heavier weight and scaled down, so their strokes match the capitals instead of looking thin. This makes "Over" and "Sight" read as two clear parts of one word.</dd></div>
+          <div><dt>How it reflects OverSight</dt><dd>Authority, accountability and permanence. It speaks most directly to business owners and funding partners, and it carries the "leadership philosophy" weight of the brand.</dd></div>
+          <div><dt>Watch out for</dt><dd>Of the four, it is the closest to old-fashioned. The serif also contrasts with the soft, geometric symbol.</dd></div>
+        </dl>
+      </div>
+      <div class="stage">
+        <div class="tile light"><img src="01-fundament/wordmark-light.svg" alt="Fundament wordmark on light background"></div>
+        <div class="tile dark"><img src="01-fundament/wordmark-dark.svg" alt="Fundament wordmark on navy background"></div>
+        <div class="pair">
+          <div class="tile light lock"><img src="01-fundament/lockup-light.svg" alt="Fundament lockup with symbol, light"></div>
+          <div class="tile dark lock"><img src="01-fundament/lockup-dark.svg" alt="Fundament lockup with symbol, navy"></div>
+        </div>
+        <div class="sizes">
+          <div><img src="01-fundament/lockup-light.svg" alt="" style="height:30px"><span>Website header, 30 px</span></div>
+          <div><img src="01-fundament/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="struktur">
+    <div class="wrap sheet">
+      <div>
+        <p class="label">Concept 2 · Modern and structured</p>
+        <h2>Struktur</h2>
+        <p class="dir">Geometric capitals with even, generous spacing. The O is redrawn as a rounded square.</p>
+        <dl>
+          <div><dt>Direction</dt><dd>Order, clarity and operations. Every letter sits on the same grid, with the same weight and spacing, like a well-organised overview.</dd></div>
+          <div><dt>What makes it distinctive</dt><dd>The O is a custom rounded square built from the same corner logic as the symbol's frame. The other letters stay round and open, so the O becomes the one structured shape in the word.</dd></div>
+          <div><dt>How it reflects OverSight</dt><dd>"Structure, clarity and control" made literal. The spacing gives it calm, and the O links the wordmark to the symbol without copying it.</dd></div>
+          <div><dt>Watch out for</dt><dd>All capitals lose the S in "OverSight". Next to the symbol, the square O can read as a second symbol, which is the issue the logo manual warns about. It is also the widest option and needs care at small sizes.</dd></div>
+        </dl>
+      </div>
+      <div class="stage">
+        <div class="tile light"><img src="02-struktur/wordmark-light.svg" alt="Struktur wordmark on light background"></div>
+        <div class="tile dark"><img src="02-struktur/wordmark-dark.svg" alt="Struktur wordmark on navy background"></div>
+        <div class="pair">
+          <div class="tile light lock"><img src="02-struktur/lockup-light.svg" alt="Struktur lockup with symbol, light"></div>
+          <div class="tile dark lock"><img src="02-struktur/lockup-dark.svg" alt="Struktur lockup with symbol, navy"></div>
+        </div>
+        <div class="sizes">
+          <div><img src="02-struktur/lockup-light.svg" alt="" style="height:30px"><span>Website header, 30 px</span></div>
+          <div><img src="02-struktur/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signatur">
+    <div class="wrap sheet">
+      <div>
+        <p class="label">Concept 3 · Distinctive and premium</p>
+        <h2>Signatur</h2>
+        <p class="dir">A compact, confident grotesk with two custom details: a square i dot and a joined "ht".</p>
+        <dl>
+          <div><dt>Direction</dt><dd>Modern and precise without being techy. Dense and well-crafted, the way a premium product name is set.</dd></div>
+          <div><dt>What makes it distinctive</dt><dd>The dot on the i is a small rounded square in the frame teal: the symbol's shape and colour, brought into the word at a size where it reads as a detail rather than a second logo. The t's crossbar reaches back and joins the h, so "ght" ends as one connected form.</dd></div>
+          <div><dt>How it reflects OverSight</dt><dd>The teal square is a single point that stands out from the rest, much like the philosophy's idea that only what needs attention should catch your eye. The joined letters suggest connected responsibility.</dd></div>
+          <div><dt>Watch out for</dt><dd>The "ht" join is the most hand-made part and needs proper drawing before it is final. The teal dot must also have a one-colour fallback.</dd></div>
+        </dl>
+      </div>
+      <div class="stage">
+        <div class="tile light"><img src="03-signatur/wordmark-light.svg" alt="Signatur wordmark on light background"></div>
+        <div class="tile dark"><img src="03-signatur/wordmark-dark.svg" alt="Signatur wordmark on navy background"></div>
+        <div class="pair">
+          <div class="tile light lock"><img src="03-signatur/lockup-light.svg" alt="Signatur lockup with symbol, light"></div>
+          <div class="tile dark lock"><img src="03-signatur/lockup-dark.svg" alt="Signatur lockup with symbol, navy"></div>
+        </div>
+        <div class="sizes">
+          <div><img src="03-signatur/lockup-light.svg" alt="" style="height:30px"><span>Website header, 30 px</span></div>
+          <div><img src="03-signatur/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rolig">
+    <div class="wrap sheet">
+      <div>
+        <p class="label">Concept 4 · Calm and human</p>
+        <h2>Rolig</h2>
+        <p class="dir">A soft serif with rounded terminals, slightly open spacing and quieter capitals.</p>
+        <dl>
+          <div><dt>Direction</dt><dd>Approachable but grown-up. It sounds like a thoughtful person, not a system.</dd></div>
+          <div><dt>What makes it distinctive</dt><dd>The O and S are scaled down by about 7% so they rise less above the lowercase. The word reads as one even line instead of two capitals and filler. The spacing is opened slightly for a slower, calmer rhythm.</dd></div>
+          <div><dt>How it reflects OverSight</dt><dd>The human side of the philosophy: trust, responsibility placed with people, less pressure on the leader. It pairs naturally with the landing page's tone.</dd></div>
+          <div><dt>Watch out for</dt><dd>The typeface is popular right now, so it is the least ownable of the four. Its warmth also differs most from the geometric symbol.</dd></div>
+        </dl>
+      </div>
+      <div class="stage">
+        <div class="tile light"><img src="04-rolig/wordmark-light.svg" alt="Rolig wordmark on light background"></div>
+        <div class="tile dark"><img src="04-rolig/wordmark-dark.svg" alt="Rolig wordmark on navy background"></div>
+        <div class="pair">
+          <div class="tile light lock"><img src="04-rolig/lockup-light.svg" alt="Rolig lockup with symbol, light"></div>
+          <div class="tile dark lock"><img src="04-rolig/lockup-dark.svg" alt="Rolig lockup with symbol, navy"></div>
+        </div>
+        <div class="sizes">
+          <div><img src="04-rolig/lockup-light.svg" alt="" style="height:30px"><span>Website header, 30 px</span></div>
+          <div><img src="04-rolig/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <p class="label">Side by side</p>
+      <h2 style="font-size:28px;font-weight:800">At the size they will actually be used</h2>
+      <p style="color:var(--soft);max-width:70ch;margin-top:8px">Navy column: the website header (28 px tall). White column: a small mobile or email-signature size (20 px).</p>
+      <div class="compare">
+        <div class="bar"><div class="n">Current</div><div class="nav"><img src="current/lockup-dark.svg" alt="Current"></div><div class="lt"><img src="current/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">1 Fundament</div><div class="nav"><img src="01-fundament/lockup-dark.svg" alt="Fundament"></div><div class="lt"><img src="01-fundament/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">2 Struktur</div><div class="nav"><img src="02-struktur/lockup-dark.svg" alt="Struktur"></div><div class="lt"><img src="02-struktur/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">3 Signatur</div><div class="nav"><img src="03-signatur/lockup-dark.svg" alt="Signatur"></div><div class="lt"><img src="03-signatur/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">4 Rolig</div><div class="nav"><img src="04-rolig/lockup-dark.svg" alt="Rolig"></div><div class="lt"><img src="04-rolig/lockup-light.svg" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recommendation" class="rec">
+    <div class="wrap">
+      <p class="label" style="color:var(--teal-l)">Recommendation</p>
+      <h2>Signatur is the strongest direction</h2>
+      <div class="tile dark" style="border:1px solid #2E3D5A"><img src="03-signatur/lockup-dark.svg" alt="Signatur lockup on navy"></div>
+      <div class="grid">
+        <div>
+          <h3>Why it fits OverSight best</h3>
+          <ul>
+            <li><strong>It belongs with the symbol.</strong> The square i dot uses the symbol's own shape and teal, so wordmark and symbol read as one system without the wordmark imitating the icon.</li>
+            <li><strong>It keeps "OverSight" as a name.</strong> The capital S stays, and so does the readability of mixed case.</li>
+            <li><strong>It has real ownable details.</strong> The current wordmark has none. Signatur has two that people can recognise, both small enough to stay professional.</li>
+            <li><strong>It holds up small.</strong> The compact proportions stay readable at header and mobile sizes. Struktur is too wide there, and Fundament's small caps get tight.</li>
+            <li><strong>It tells the story quietly.</strong> One point in teal among calm navy letters is the philosophy in miniature: only what needs attention should stand out.</li>
+          </ul>
+          <p style="margin-top:18px"><strong style="color:#fff">Runner-up: Fundament.</strong> If the brand should lean harder into "leadership philosophy" for a funding audience, it has the most authority. Its downside is that it feels more traditional than the rest of the brand.</p>
+        </div>
+        <div>
+          <h3>Refine before it becomes final</h3>
+          <ol>
+            <li><strong>Redraw the "ht" join by hand.</strong> It is currently a straight bridge. It needs a tapered connection into the h shoulder and an adjusted t width, so it reads as one natural form rather than two letters touching.</li>
+            <li><strong>Tune the i dot.</strong> Its size, corner radius and height should match the symbol's square at the main sizes. It also needs checking at 16 px, where the teal dot gets very small.</li>
+            <li><strong>Make a one-colour version</strong> with the dot in navy or cream, for embossing, stamps and single-colour print.</li>
+            <li><strong>Customise the base letters.</strong> It currently starts from Instrument Sans (open source, free for commercial use). Adjust the O width, the S spine and the g so the wordmark is no longer recognisable as a stock font.</li>
+            <li><strong>Check spacing and lockup proportions</strong> by eye, especially "rS" and the gap to the symbol, and update the logo manual (clear space, minimum sizes, colour rule).</li>
+          </ol>
+          <p class="note" style="margin-top:18px">Colours follow the existing logo manual: navy #1D2940 and deep teal #3F7F76 on light, cream #F4F3EF and teal #66ABA0 on navy. This keeps the rule that the lettering matches the symbol's back square. The landing page teals (#0E9488, #8CE9DC) can replace them if the brand colours are unified later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap note">Exploration only. The production logo and website are unchanged. Source fonts: Source Serif 4, Manrope, Instrument Sans and Fraunces (all under the SIL Open Font License), converted to outlines.</div>
+</footer>
+</body>
+</html>
