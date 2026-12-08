@@ -2,7 +2,7 @@
 
 Exploration only. The production logo (`assets/logo/`) and the website are not changed, and this folder is not deployed to GitHub Pages.
 
-Open `index.html` to see the presentation.
+Open `index.html` to see the presentation. Round 2 (Signatur refinement) is at the top, and round 1 is below it.
 
 ## Concepts
 
@@ -10,8 +10,19 @@ Open `index.html` to see the presentation.
 |---|---|---|
 | `01-fundament/` | Fundament | Professional and authoritative: display serif, full capitals O and S, the rest in weight-compensated small caps |
 | `02-struktur/` | Struktur | Modern and structured: geometric capitals, generous spacing, custom rounded-square O |
-| `03-signatur/` | Signatur (recommended) | Distinctive and premium: compact grotesk, rounded-square i dot in teal, joined "ht" |
+| `03-signatur/` | Signatur (chosen in round 1) | Distinctive and premium: compact grotesk, rounded-square i dot in teal, joined "ht" |
 | `04-rolig/` | Rolig | Calm and human: soft serif, quieter capitals, slightly open spacing |
+
+### Round 2: Signatur refinement
+
+All use the colour split from Lars's reference: "Over" in navy and "Sight" in teal.
+
+| Folder | Variation |
+|---|---|
+| `05-signatur-original/` | Round-1 Signatur with the colour split |
+| `06-signatur-geometric-o/` | Struktur's rounded-square O placed in Signatur |
+| `07-signatur-refined/` | **Recommended.** Tapered ht join, stem-wide navy dot on the cap line, 14% shorter g descender, optical spacing |
+| `08-signatur-geometric-o-refined/` | Geometric O redrawn as a stroked squircle with Signatur's stroke contrast, plus every refinement from 07 |
 
 Each folder has:
 
@@ -22,10 +33,10 @@ All lettering is outlined paths. The SVGs have no font dependencies.
 
 ## Colours
 
-These follow the logo manual. On light: navy `#1D2940` lettering and deep teal `#3F7F76` accent. On navy: cream `#F4F3EF` lettering and teal `#66ABA0` accent.
+These follow the logo manual. On light: navy `#1D2940` and deep teal `#3F7F76`. On navy: cream `#F4F3EF` and teal `#66ABA0`. In round 2, "Over" uses the first colour and "Sight" the second. The colours sampled from Lars's reference (`#18202C` and `#387470`) are nearly identical to these.
 
 ## Regenerating
 
-The `_source/` folder holds the generator (`concepts.py` plus the helpers in `wm.py`). It needs Python with `fonttools`, `uharfbuzz`, `skia-pathops` and `brotli`, and the variable fonts from npm: `@fontsource-variable/source-serif-4`, `manrope`, `instrument-sans` and `fraunces`.
+The `_source/` folder holds the generators: `concepts.py` for round 1 and `signatur2.py` for round 2, with shared helpers in `wm.py`. It needs Python with `fonttools`, `uharfbuzz`, `skia-pathops` and `brotli`, and the variable fonts from npm: `@fontsource-variable/source-serif-4`, `manrope`, `instrument-sans` and `fraunces`.
 
 Source fonts: Source Serif 4, Manrope, Instrument Sans and Fraunces, all under the SIL Open Font License.

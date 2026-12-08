@@ -83,6 +83,37 @@ footer { padding: 28px 0 48px; }
 @media (max-width: 520px) {
   .pair, .ref { grid-template-columns: 1fr; }
 }
+
+/* ---------- Round 2: Signatur refinement ---------- */
+.round { font-size: 12px; font-weight: 700; color: var(--teal-l); background: rgba(102,171,160,.12); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 14px; }
+.vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.vcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.vcard.pick { border: 2px solid var(--teal); }
+.vcard h3 { font-size: 21px; font-weight: 800; }
+.vcard .num { font-size: 12px; font-weight: 700; color: var(--teal); }
+.vcard p.d { color: var(--soft); font-size: 15px; margin: 0; }
+.vcard .tile { padding: 26px 22px; }
+.vcard .tile img { max-height: 64px; }
+.vcard .tile.lock img { max-height: 44px; }
+.vcard .sizes { padding: 14px 16px; }
+.badge { justify-self: start; font-size: 12px; font-weight: 700; color: #fff; background: var(--teal); padding: 3px 10px; border-radius: 999px; }
+.zoomrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.zoom { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.zoom .win { position: relative; height: 170px; overflow: hidden; }
+.zoom .win img { position: absolute; top: 12px; height: 165px; width: auto; max-width: none; }
+.zoom .win.right img { height: 140px; top: 16px; }
+.zoom .win.left img { left: 14px; }
+.zoom .win.right img { right: 14px; }
+.zoom p { margin: 0; padding: 10px 12px; font-size: 13px; color: var(--soft); border-top: 1px solid var(--line); }
+.zoom p strong { color: var(--ink); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.sw2 { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); }
+.sw2 i { width: 22px; height: 22px; border-radius: 6px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.ref-img { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 18px; }
+.divider { background: var(--navy); color: #C9D2DE; padding: 34px 0; }
+.divider h2 { color: #fff; font-size: 26px; font-weight: 800; }
+@media (max-width: 960px) { .zoomrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .vgrid, .ref-img { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -90,14 +121,182 @@ footer { padding: 28px 0 48px; }
 <header class="top">
   <div class="wrap">
     <h1>OverSight wordmark exploration</h1>
-    <p>Four typographic directions for the word "OverSight". The existing symbol is unchanged and used as-is in every lockup. All wordmarks are outlined vector paths, with no font dependencies.</p>
-    <nav class="toc" aria-label="Concepts">
-      <a href="#current">Current</a><a href="#fundament">1 Fundament</a><a href="#struktur">2 Struktur</a><a href="#signatur">3 Signatur</a><a href="#rolig">4 Rolig</a><a href="#compare">Side by side</a><a href="#recommendation">Recommendation</a>
+    <p>Round 2 refines Signatur, the direction Lars liked, with his navy and teal colour split and a test of Struktur's geometric O. Round 1, with all four original directions, is further down. The existing symbol is unchanged in every lockup, and all wordmarks are outlined vector paths with no font dependencies.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#r2">Round 2: Signatur variations</a><a href="#r2-details">Details up close</a><a href="#r2-compare">Header size</a><a href="#r2-rec">Round 2 recommendation</a><a href="#round1">Round 1</a>
     </nav>
   </div>
 </header>
 
 <main>
+  <section id="r2">
+    <div class="wrap">
+      <span class="round">Round 2</span>
+      <h2 style="font-size:clamp(30px,3.4vw,40px);font-weight:800">Signatur variations</h2>
+      <p style="color:var(--soft);max-width:72ch;margin-top:10px">All four use the colour split from Lars's reference: "Over" in navy and "Sight" in teal. The colours sampled from his image (#18202C and #387470) are nearly identical to the logo manual's own navy and frame teal, so the wordmark matches both the reference and the symbol.</p>
+      <div class="ref-img">
+        <div class="swatches">
+          <span class="sw2"><i style="background:#1D2940"></i>Over, light: #1D2940</span>
+          <span class="sw2"><i style="background:#3F7F76"></i>Sight, light: #3F7F76</span>
+          <span class="sw2"><i style="background:#F4F3EF"></i>Over, navy: #F4F3EF</span>
+          <span class="sw2"><i style="background:#66ABA0"></i>Sight, navy: #66ABA0</span>
+        </div>
+        <p class="note" style="margin:0">Reference samples: Over #18202C, Sight #387470. On navy backgrounds the split uses the logo's dark-version colours (cream and light teal), so the lettering still matches the symbol's back square.</p>
+      </div>
+      <div class="vgrid">
+        <article class="vcard">
+          <span class="num">Variation 1</span>
+          <h3>Signatur Original</h3>
+          
+          <p class="d">The round-1 Signatur with no shape changes, only the new colour split. The teal i dot is now the same colour as "Sight", so it no longer stands out as a detail.</p>
+          <div class="tile light"><img src="05-signatur-original/wordmark-light.svg" alt="Signatur Original wordmark on light background"></div>
+          <div class="tile dark"><img src="05-signatur-original/wordmark-dark.svg" alt="Signatur Original wordmark on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="05-signatur-original/lockup-light.svg" alt="Signatur Original with symbol, light"></div>
+            <div class="tile dark lock"><img src="05-signatur-original/lockup-dark.svg" alt="Signatur Original with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="05-signatur-original/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="05-signatur-original/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+        </article>
+        <article class="vcard">
+          <span class="num">Variation 2</span>
+          <h3>Signatur Geometric O</h3>
+          
+          <p class="d">Struktur's rounded-square O dropped into Signatur at the same size and weight. Its counter has tighter corners than its outside, so it reads as a separate shape placed in the word.</p>
+          <div class="tile light"><img src="06-signatur-geometric-o/wordmark-light.svg" alt="Signatur Geometric O wordmark on light background"></div>
+          <div class="tile dark"><img src="06-signatur-geometric-o/wordmark-dark.svg" alt="Signatur Geometric O wordmark on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="06-signatur-geometric-o/lockup-light.svg" alt="Signatur Geometric O with symbol, light"></div>
+            <div class="tile dark lock"><img src="06-signatur-geometric-o/lockup-dark.svg" alt="Signatur Geometric O with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="06-signatur-geometric-o/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="06-signatur-geometric-o/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+        </article>
+        <article class="vcard pick">
+          <span class="num">Variation 3</span>
+          <h3>Signatur Refined</h3>
+          <span class="badge">Recommended</span>
+          <p class="d">Custom letterforms and spacing. The ht join tapers into the h shoulder. The square dot is exactly one stem wide, sits on the cap line and is navy. The g descender is 14% shorter, and the spacing is optically tuned, with a little more air at the colour break.</p>
+          <div class="tile light"><img src="07-signatur-refined/wordmark-light.svg" alt="Signatur Refined wordmark on light background"></div>
+          <div class="tile dark"><img src="07-signatur-refined/wordmark-dark.svg" alt="Signatur Refined wordmark on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="07-signatur-refined/lockup-light.svg" alt="Signatur Refined with symbol, light"></div>
+            <div class="tile dark lock"><img src="07-signatur-refined/lockup-dark.svg" alt="Signatur Refined with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="07-signatur-refined/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="07-signatur-refined/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+        </article>
+        <article class="vcard">
+          <span class="num">Variation 4</span>
+          <h3>Signatur Geometric O Refined</h3>
+          
+          <p class="d">The geometric O redrawn to belong to the typeface. One squircle centreline is stroked so the inside and outside stay parallel, using Signatur's own stroke contrast (127 sides, 102 top and bottom). The dot shares the same squircle shape. Includes every refinement from variation 3.</p>
+          <div class="tile light"><img src="08-signatur-geometric-o-refined/wordmark-light.svg" alt="Signatur Geometric O Refined wordmark on light background"></div>
+          <div class="tile dark"><img src="08-signatur-geometric-o-refined/wordmark-dark.svg" alt="Signatur Geometric O Refined wordmark on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="08-signatur-geometric-o-refined/lockup-light.svg" alt="Signatur Geometric O Refined with symbol, light"></div>
+            <div class="tile dark lock"><img src="08-signatur-geometric-o-refined/lockup-dark.svg" alt="Signatur Geometric O Refined with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="08-signatur-geometric-o-refined/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="08-signatur-geometric-o-refined/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="r2-details">
+    <div class="wrap">
+      <p class="label">Details up close</p>
+      <h2 style="font-size:28px;font-weight:800">The O, and the dot and ht join</h2>
+      <p style="color:var(--soft);max-width:72ch;margin-top:8px">Top row: the start of the word. Bottom row: the end of the word.</p>
+      <div class="zoomrow">
+        <div class="zoom"><div class="win left"><img src="05-signatur-original/wordmark-light.svg" alt="Original O"></div><p><strong>1 Original.</strong> Signatur's own round O.</p></div>
+        <div class="zoom"><div class="win left"><img src="06-signatur-geometric-o/wordmark-light.svg" alt="Struktur O"></div><p><strong>2 Struktur O.</strong> The counter's tight corners don't follow the outside, so it looks pasted in.</p></div>
+        <div class="zoom"><div class="win left"><img src="07-signatur-refined/wordmark-light.svg" alt="Refined O"></div><p><strong>3 Refined.</strong> Round O, with tighter optical spacing to the v.</p></div>
+        <div class="zoom"><div class="win left"><img src="08-signatur-geometric-o-refined/wordmark-light.svg" alt="Integrated geometric O"></div><p><strong>4 Integrated O.</strong> A parallel counter and the font's own stroke contrast. This is the best version of the idea.</p></div>
+      </div>
+      <div class="zoomrow">
+        <div class="zoom"><div class="win right"><img src="05-signatur-original/wordmark-light.svg" alt="Original ending"></div><p><strong>1</strong> The teal dot disappears into the teal "Sight". The ht join is a straight bar.</p></div>
+        <div class="zoom"><div class="win right"><img src="06-signatur-geometric-o/wordmark-light.svg" alt="Geometric O ending"></div><p><strong>2</strong> Same as 1.</p></div>
+        <div class="zoom"><div class="win right"><img src="07-signatur-refined/wordmark-light.svg" alt="Refined ending"></div><p><strong>3</strong> A navy dot on the cap line, and a tapered ht join. The navy dot carries "Over" into "Sight".</p></div>
+        <div class="zoom"><div class="win right"><img src="08-signatur-geometric-o-refined/wordmark-light.svg" alt="Refined geometric ending"></div><p><strong>4</strong> As 3, with a squircle dot that matches the O.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="r2-compare">
+    <div class="wrap">
+      <p class="label">At real size</p>
+      <h2 style="font-size:28px;font-weight:800">Website header and small sizes</h2>
+      <p style="color:var(--soft);max-width:72ch;margin-top:8px">Navy column: the landing page header (28 px). White column: mobile and email-signature size (20 px).</p>
+      <div class="compare">
+        <div class="bar"><div class="n">Current</div><div class="nav"><img src="current/lockup-dark.svg" alt="Current"></div><div class="lt"><img src="current/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">1 Original</div><div class="nav"><img src="05-signatur-original/lockup-dark.svg" alt="Signatur Original"></div><div class="lt"><img src="05-signatur-original/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">2 Geometric O</div><div class="nav"><img src="06-signatur-geometric-o/lockup-dark.svg" alt="Signatur Geometric O"></div><div class="lt"><img src="06-signatur-geometric-o/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">3 Refined</div><div class="nav"><img src="07-signatur-refined/lockup-dark.svg" alt="Signatur Refined"></div><div class="lt"><img src="07-signatur-refined/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">4 Geo O Refined</div><div class="nav"><img src="08-signatur-geometric-o-refined/lockup-dark.svg" alt="Signatur Geometric O Refined"></div><div class="lt"><img src="08-signatur-geometric-o-refined/lockup-light.svg" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="r2-rec" class="rec">
+    <div class="wrap">
+      <p class="label" style="color:var(--teal-l)">Round 2 recommendation</p>
+      <h2>Signatur Refined, with the navy and teal split</h2>
+      <div class="tile dark" style="border:1px solid #2E3D5A"><img src="07-signatur-refined/lockup-dark.svg" alt="Signatur Refined lockup on navy"></div>
+      <div class="tile light" style="margin-top:10px"><img src="07-signatur-refined/lockup-light.svg" alt="Signatur Refined lockup on light"></div>
+      <div class="grid">
+        <div>
+          <h3>Does the geometric O help?</h3>
+          <p>As a letter, yes, once it is redrawn properly. Variation 4 shows it can belong to the typeface. As part of the logo, it weakens Signatur:</p>
+          <ul>
+            <li><strong>It doubles the symbol.</strong> In the lockup, the symbol's rounded squares sit right next to a rounded-square O and read as "□ □ver". This is the "second O" problem the logo manual warns about, and it competes with the symbol instead of complementing it.</li>
+            <li><strong>It reads as a zero at small sizes.</strong> At 16 to 20 px, a narrow squarish O starts to look like "0verSight", which is a risk for a management and software brand.</li>
+            <li><strong>The symbol already carries the geometry.</strong> The wordmark works better as the calm, human half of the logo.</li>
+          </ul>
+          <h3>Does the colour split help?</h3>
+          <ul>
+            <li><strong>Yes, for recognition.</strong> "Over" and "Sight" become two readable parts. The split mirrors the symbol's own two colours, and it matches Lars's reference.</li>
+            <li><strong>Readability holds.</strong> The tight spacing keeps it reading as one word, and both halves have solid contrast: teal on white is 4.7:1 and light teal on navy is 6.5:1, so neither half fades at small sizes. "Sight" is lighter than "Over", so it stands out without shouting.</li>
+            <li><strong>One consequence:</strong> a teal dot no longer stands out on teal letters. Making the dot navy (cream on dark) solves this and gives it a new role: a piece of "Over" carried into "Sight".</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Why Refined is the strongest</h3>
+          <ul>
+            <li><strong>Distinctive:</strong> a tapered ht join, a stem-wide square dot on the cap line, a shorter g and the colour split. The letterforms no longer read as a stock font.</li>
+            <li><strong>Professional:</strong> calm proportions, with nothing that competes with the symbol.</li>
+            <li><strong>Consistent with the landing page:</strong> the same navy and teal, and the same compact, confident sans-serif tone as the page's headings.</li>
+          </ul>
+          <h3>Next refinements, if Lars agrees</h3>
+          <ol>
+            <li>Test a slightly heavier weight. Lars's reference is bolder than Signatur.</li>
+            <li>Customise the S spine and the e terminal, so the whole word moves further from the base font.</li>
+            <li>Make a one-colour version (all navy or all cream, with the dot unchanged) for single-colour use.</li>
+            <li>Update the logo manual: colour rule, clear space and minimum size.</li>
+          </ol>
+          <p class="note" style="margin-top:16px">If Lars still prefers the geometric O, use variation 4 rather than 2, and consider it for standalone wordmark use only, away from the symbol.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider" id="round1">
+    <div class="wrap">
+      <span class="round">Round 1</span>
+      <h2>The four original directions</h2>
+      <p style="margin-top:8px;max-width:70ch">Kept for reference. Signatur was chosen from this round.</p>
+    </div>
+  </section>
+
   <section id="current">
     <div class="wrap">
       <p class="label">Reference</p>
@@ -239,7 +438,7 @@ footer { padding: 28px 0 48px; }
 
   <section id="recommendation" class="rec">
     <div class="wrap">
-      <p class="label" style="color:var(--teal-l)">Recommendation</p>
+      <p class="label" style="color:var(--teal-l)">Round 1 recommendation</p>
       <h2>Signatur is the strongest direction</h2>
       <div class="tile dark" style="border:1px solid #2E3D5A"><img src="03-signatur/lockup-dark.svg" alt="Signatur lockup on navy"></div>
       <div class="grid">
