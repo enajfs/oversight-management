@@ -2,7 +2,9 @@
 
 Exploration only. The production logo (`assets/logo/`) and the website are not changed, and this folder is not deployed to GitHub Pages.
 
-Open `index.html` to see the presentation. Round 2 (Signatur refinement) is at the top, and round 1 is below it.
+Open `index.html` to see the presentation. Round 3 is at the top, then round 2, then round 1.
+
+**Round 3** is in `round-3-geometric-o/`: four passes that carry the geometric O into every letter. See that folder's README.
 
 ## Concepts
 
@@ -37,6 +39,6 @@ These follow the logo manual. On light: navy `#1D2940` and deep teal `#3F7F76`. 
 
 ## Regenerating
 
-The `_source/` folder holds the generators: `concepts.py` for round 1 and `signatur2.py` for round 2, with shared helpers in `wm.py`. It needs Python with `fonttools`, `uharfbuzz`, `skia-pathops` and `brotli`, and the variable fonts from npm: `@fontsource-variable/source-serif-4`, `manrope`, `instrument-sans` and `fraunces`.
+The `_source/` folder holds the generators: `concepts.py` for round 1, `signatur2.py` for round 2, and `geo.py` plus `round3.py` for round 3. Shared helpers are in `wm.py`. It needs Python with `fonttools`, `uharfbuzz`, `skia-pathops` and `brotli`, and the variable fonts from npm: `@fontsource-variable/source-serif-4`, `manrope`, `instrument-sans` and `fraunces`.
 
 Source fonts: Source Serif 4, Manrope, Instrument Sans and Fraunces, all under the SIL Open Font License.

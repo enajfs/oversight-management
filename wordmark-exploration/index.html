@@ -114,6 +114,26 @@ footer { padding: 28px 0 48px; }
 .divider h2 { color: #fff; font-size: 26px; font-weight: 800; }
 @media (max-width: 960px) { .zoomrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .vgrid, .ref-img { grid-template-columns: 1fr; } }
+
+/* ---------- Round 3 ---------- */
+.r3row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: 32px; padding: 34px 0; border-top: 1px solid var(--line); }
+.r3row h3 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+.r3row .num { font-size: 12px; font-weight: 700; color: var(--teal); }
+.r3row ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--soft); font-size: 15px; }
+.r3row li { margin-bottom: 6px; }
+.r3row.pick { background: #fff; border: 2px solid var(--teal); border-radius: 18px; padding: 30px; margin: 10px 0; }
+.sheetimg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.cap { font-size: 12px; color: var(--soft); margin: 6px 0 0; }
+.diag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 20px; }
+.diag figure { margin: 0; }
+.diag table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+.diag th, .diag td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.diag th:first-child, .diag td:first-child { text-align: left; }
+.diag td.bad { color: #A3291F; font-weight: 600; }
+.diag td.ok { color: var(--teal); font-weight: 600; }
+.legendline { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--soft); margin-top: 8px; }
+.legendline i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+@media (max-width: 860px) { .r3row, .diag { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -121,14 +141,231 @@ footer { padding: 28px 0 48px; }
 <header class="top">
   <div class="wrap">
     <h1>OverSight wordmark exploration</h1>
-    <p>Round 2 refines Signatur, the direction Lars liked, with his navy and teal colour split and a test of Struktur's geometric O. Round 1, with all four original directions, is further down. The existing symbol is unchanged in every lockup, and all wordmarks are outlined vector paths with no font dependencies.</p>
+    <p>Round 3 takes the geometric O, the letter Lars likes most, and carries its construction into every other letter, over four refinement passes. Rounds 2 and 1 are further down for reference. The existing symbol is unchanged in every lockup, and all wordmarks are outlined vector paths with no font dependencies.</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#r2">Round 2: Signatur variations</a><a href="#r2-details">Details up close</a><a href="#r2-compare">Header size</a><a href="#r2-rec">Round 2 recommendation</a><a href="#round1">Round 1</a>
+      <a href="#r3">Round 3: Geometric O system</a><a href="#r3-diagnosis">Alignment and spacing</a><a href="#r3-compare">Header size</a><a href="#r3-eval">Round 3 evaluation</a><a href="#r2">Round 2</a><a href="#r2-details">Details up close</a><a href="#r2-compare">Header size</a><a href="#r2-rec">Round 2 recommendation</a><a href="#round1">Round 1</a>
     </nav>
   </div>
 </header>
 
 <main>
+  <section id="r3">
+    <div class="wrap">
+      <span class="round">Round 3</span>
+      <h2 style="font-size:clamp(30px,3.4vw,40px);font-weight:800">Carrying the geometric O into every letter</h2>
+      <p style="color:var(--soft);max-width:74ch;margin-top:10px">The O's design was broken down into five principles, which every other letter now follows. This makes the word a small custom type system rather than a font with one changed letter.</p>
+      <ol style="color:var(--soft);max-width:74ch;margin:12px 0 0;padding-left:1.2em;font-size:15px">
+        <li><strong style="color:var(--ink)">One pen:</strong> verticals are 127 units thick and horizontals 102, with diagonals in between.</li>
+        <li><strong style="color:var(--ink)">Squircle curves:</strong> a rounded square, not a circle.</li>
+        <li><strong style="color:var(--ink)">Parallel contours:</strong> each counter has the same shape as the letter's outside.</li>
+        <li><strong style="color:var(--ink)">Square-cut terminals:</strong> open strokes end in straight cuts.</li>
+        <li><strong style="color:var(--ink)">Small overshoot:</strong> a squircle is flat at its edges, so it needs far less overshoot than a circle.</li>
+      </ol>
+      <div class="r3row" id="r3-p0-current">
+        <div>
+          <span class="num">Starting point</span>
+          <h3>Current · Signatur Geometric O Refined</h3>
+          
+          <ul><li>Round 2, variation 4, unchanged.</li><li>Only the O is custom. The other letters are Instrument Sans as it comes.</li><li>The O overshoots the baseline by 12 units, which makes a flat squircle look like it sinks.</li><li>The ht join and uneven spacing (16 to 110 units between letters) make the word look messy.</li><li>The i dot is navy.</li></ul>
+        </div>
+        <div class="stage">
+          <div class="tile light"><img src="round-3-geometric-o/p0-current/wordmark-light.svg" alt="Current · Signatur Geometric O Refined on light background"></div>
+          <div class="tile dark"><img src="round-3-geometric-o/p0-current/wordmark-dark.svg" alt="Current · Signatur Geometric O Refined on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="round-3-geometric-o/p0-current/lockup-light.svg" alt="Current · Signatur Geometric O Refined with symbol, light"></div>
+            <div class="tile dark lock"><img src="round-3-geometric-o/p0-current/lockup-dark.svg" alt="Current · Signatur Geometric O Refined with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="round-3-geometric-o/p0-current/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="round-3-geometric-o/p0-current/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+          <img class="sheetimg" src="round-3-geometric-o/p0-current/letters.svg" alt="Current · Signatur Geometric O Refined: each letter on baseline, x-height and cap-height guides">
+          <p class="cap">Letter by letter, on the baseline, x-height and cap-height guides.</p>
+        </div>
+      </div>
+      <div class="r3row" id="r3-p1-refined-subtle">
+        <div>
+          <span class="num">Pass 1</span>
+          <h3>Refined and subtle</h3>
+          
+          <ul><li>Same look as now: Signatur's own letters with the geometric O.</li><li>The ht join is removed. h and t are separate letters with normal spacing.</li><li>The O's overshoot drops from 12 to 5 units, so it sits level with the flat letters.</li><li>All spacing follows one rule, by letter side: stem, round, diagonal or open. Only the r|S break gets a little extra.</li><li>The i dot is now the same teal as the rest of &ldquo;Sight&rdquo;.</li><li>Limitation: the S and the lowercase are still the font's round shapes, so only the O carries the identity.</li></ul>
+        </div>
+        <div class="stage">
+          <div class="tile light"><img src="round-3-geometric-o/p1-refined-subtle/wordmark-light.svg" alt="Refined and subtle on light background"></div>
+          <div class="tile dark"><img src="round-3-geometric-o/p1-refined-subtle/wordmark-dark.svg" alt="Refined and subtle on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="round-3-geometric-o/p1-refined-subtle/lockup-light.svg" alt="Refined and subtle with symbol, light"></div>
+            <div class="tile dark lock"><img src="round-3-geometric-o/p1-refined-subtle/lockup-dark.svg" alt="Refined and subtle with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="round-3-geometric-o/p1-refined-subtle/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="round-3-geometric-o/p1-refined-subtle/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+          <img class="sheetimg" src="round-3-geometric-o/p1-refined-subtle/letters.svg" alt="Refined and subtle: each letter on baseline, x-height and cap-height guides">
+          <p class="cap">Letter by letter, on the baseline, x-height and cap-height guides.</p>
+        </div>
+      </div>
+      <div class="r3row" id="r3-p2-stronger-geometric">
+        <div>
+          <span class="num">Pass 2</span>
+          <h3>Stronger geometric identity</h3>
+          
+          <ul><li>Every letter is rebuilt from the O's construction, with no font letters left: one pen (127 vertical, 102 horizontal), squircle curves (k 0.80), parallel inner and outer contours, and square-cut terminals.</li><li><strong>S:</strong> built from the same squircle corners as the O, with a level spine.</li><li><strong>v:</strong> diagonals as heavy as a stem, with a flat vertex on the baseline.</li><li><strong>e:</strong> a squircle bowl, a level bar and a square-cut terminal.</li><li><strong>r:</strong> a squircle shoulder into a flat, square-cut arm.</li><li><strong>g:</strong> a single-storey bowl with a squared tail.</li><li><strong>h:</strong> ascender at cap height.</li><li><strong>t:</strong> a flat top, with a hook that matches the r.</li><li>Strongest family resemblance, but the full squareness starts to look technical, like an engineering font.</li></ul>
+        </div>
+        <div class="stage">
+          <div class="tile light"><img src="round-3-geometric-o/p2-stronger-geometric/wordmark-light.svg" alt="Stronger geometric identity on light background"></div>
+          <div class="tile dark"><img src="round-3-geometric-o/p2-stronger-geometric/wordmark-dark.svg" alt="Stronger geometric identity on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="round-3-geometric-o/p2-stronger-geometric/lockup-light.svg" alt="Stronger geometric identity with symbol, light"></div>
+            <div class="tile dark lock"><img src="round-3-geometric-o/p2-stronger-geometric/lockup-dark.svg" alt="Stronger geometric identity with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="round-3-geometric-o/p2-stronger-geometric/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="round-3-geometric-o/p2-stronger-geometric/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+          <img class="sheetimg" src="round-3-geometric-o/p2-stronger-geometric/letters.svg" alt="Stronger geometric identity: each letter on baseline, x-height and cap-height guides">
+          <p class="cap">Letter by letter, on the baseline, x-height and cap-height guides.</p>
+        </div>
+      </div>
+      <div class="r3row" id="r3-p3-authoritative">
+        <div>
+          <span class="num">Pass 3</span>
+          <h3>More authoritative</h3>
+          
+          <ul><li>The same system, made heavier and calmer.</li><li>Stroke weight 142 / 112. The O is rebuilt with the same heavier pen.</li><li>Softer curves (k 0.68), letters 3% wider, a slightly lower x-height (515) and more open spacing.</li><li>The S spine is more diagonal, so it reads as a classic S rather than a squared one.</li><li>This is the most stable and solid version. The extra weight makes it feel corporate, and it gets dense at small sizes.</li></ul>
+        </div>
+        <div class="stage">
+          <div class="tile light"><img src="round-3-geometric-o/p3-authoritative/wordmark-light.svg" alt="More authoritative on light background"></div>
+          <div class="tile dark"><img src="round-3-geometric-o/p3-authoritative/wordmark-dark.svg" alt="More authoritative on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="round-3-geometric-o/p3-authoritative/lockup-light.svg" alt="More authoritative with symbol, light"></div>
+            <div class="tile dark lock"><img src="round-3-geometric-o/p3-authoritative/lockup-dark.svg" alt="More authoritative with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="round-3-geometric-o/p3-authoritative/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="round-3-geometric-o/p3-authoritative/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+          <img class="sheetimg" src="round-3-geometric-o/p3-authoritative/letters.svg" alt="More authoritative: each letter on baseline, x-height and cap-height guides">
+          <p class="cap">Letter by letter, on the baseline, x-height and cap-height guides.</p>
+        </div>
+      </div>
+      <div class="r3row pick" id="r3-p4-combined">
+        <div>
+          <span class="num">Pass 4</span>
+          <h3>Best combined direction</h3>
+          <span class="badge">Present this to Lars</span>
+          <ul><li>Pass 2's system, at a weight between passes 2 and 3 (132 / 106).</li><li>Curves at k 0.74: the O stays at 0.80 as the boldest shape, and the rest is slightly softer, so the word is calm rather than technical.</li><li><strong>S:</strong> squircle corners like the O, a slightly diagonal spine and vertical terminal ends. It keeps a natural S shape.</li><li>Pass 3's calmer e aperture and spacing logic, at a lighter level.</li><li>No ht join, a teal i dot, overshoot of 4 to 5 units, and one spacing rule with only the r|S break.</li></ul>
+        </div>
+        <div class="stage">
+          <div class="tile light"><img src="round-3-geometric-o/p4-combined/wordmark-light.svg" alt="Best combined direction on light background"></div>
+          <div class="tile dark"><img src="round-3-geometric-o/p4-combined/wordmark-dark.svg" alt="Best combined direction on navy background"></div>
+          <div class="pair">
+            <div class="tile light lock"><img src="round-3-geometric-o/p4-combined/lockup-light.svg" alt="Best combined direction with symbol, light"></div>
+            <div class="tile dark lock"><img src="round-3-geometric-o/p4-combined/lockup-dark.svg" alt="Best combined direction with symbol, navy"></div>
+          </div>
+          <div class="sizes">
+            <div><img src="round-3-geometric-o/p4-combined/lockup-light.svg" alt="" style="height:30px"><span>Header, 30 px</span></div>
+            <div><img src="round-3-geometric-o/p4-combined/wordmark-light.svg" alt="" style="height:16px"><span>16 px</span></div>
+          </div>
+          <img class="sheetimg" src="round-3-geometric-o/p4-combined/letters.svg" alt="Best combined direction: each letter on baseline, x-height and cap-height guides">
+          <p class="cap">Letter by letter, on the baseline, x-height and cap-height guides.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="r3-diagnosis">
+    <div class="wrap">
+      <p class="label">Alignment and spacing</p>
+      <h2 style="font-size:28px;font-weight:800">Why v, r, i and h looked higher, and what changed</h2>
+      <p style="color:var(--soft);max-width:74ch;margin-top:8px">They weren't higher. v, r, i and h sit exactly on the baseline (0). The round letters O, e, S and t were drawn 9 to 12 units <em>below</em> it. Letting round letters dip slightly below the line (&ldquo;overshoot&rdquo;) is normal, because a circle touching the line looks smaller than a flat letter. But the geometric O is a squircle, which is almost flat at the bottom, so a circle's full overshoot makes it visibly sink. The flat letters next to it then look raised. The fix is less overshoot for squircles, not moving the flat letters.</p>
+      <div class="diag">
+        <figure>
+          <img class="sheetimg" src="round-3-geometric-o/p0-current/guides.svg" alt="Current wordmark on baseline, x-height and cap-height guides">
+          <p class="cap">Current: O at −12, e at −10, S at −9, t at −10. The ht join overlaps.</p>
+        </figure>
+        <figure>
+          <img class="sheetimg" src="round-3-geometric-o/p4-combined/guides.svg" alt="Pass 4 on baseline, x-height and cap-height guides">
+          <p class="cap">Pass 4: rounds at −4 to −5, flats at 0. Same x-height for all lowercase. The h ascender, S, O and i dot all reach the cap line.</p>
+        </figure>
+      </div>
+      <div class="legendline"><span><i style="background:#D9483B"></i>Baseline</span><span><i style="background:#0E9488"></i>x-height</span><span><i style="background:#5B6BD6"></i>Cap height</span></div>
+      <div class="diag">
+        <div>
+          <h3 style="font-size:18px;margin-top:10px">Space between letters (font units)</h3>
+          <table>
+            <tr><th>Pair</th><th>Current</th><th>Pass 4</th><th>Rule (sides)</th></tr>
+            <tr><td>Ov</td><td>23</td><td>60</td><td>round + diagonal</td></tr>
+            <tr><td>ve</td><td class="bad">16</td><td>60</td><td>diagonal + round</td></tr>
+            <tr><td>er</td><td>82</td><td>99</td><td>open + stem</td></tr>
+            <tr><td>rS</td><td>43</td><td>85</td><td>open + S, plus the break</td></tr>
+            <tr><td>Si</td><td>77</td><td>114</td><td>S + stem</td></tr>
+            <tr><td>ig</td><td>82</td><td>116</td><td>stem + round</td></tr>
+            <tr><td>gh</td><td class="bad">110</td><td>144</td><td>stem + stem</td></tr>
+            <tr><td>ht</td><td class="bad">−34</td><td class="ok">99</td><td>stem + open</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size:18px;margin-top:10px">How spacing works now</h3>
+          <p style="color:var(--soft);font-size:15px">Equal <em>raw</em> gaps look uneven, because two straight stems side by side feel closer than two curves. So each letter side gets a fixed amount by its shape: stem, round, diagonal, open arm or S. Every pair is the sum of two sides, with no hand-adjusted pairs. That is why the numbers differ while the rhythm looks even. The only exception is the r|S break, which gets 16 extra units so &ldquo;Over&rdquo; and &ldquo;Sight&rdquo; balance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="r3-compare">
+    <div class="wrap">
+      <p class="label">At real size</p>
+      <h2 style="font-size:28px;font-weight:800">Website header and small sizes</h2>
+      <p style="color:var(--soft);max-width:72ch;margin-top:8px">Navy column: the landing page header (28 px). White column: mobile and email-signature size (20 px).</p>
+      <div class="compare">
+        <div class="bar"><div class="n">Current</div><div class="nav"><img src="round-3-geometric-o/p0-current/lockup-dark.svg" alt="Current"></div><div class="lt"><img src="round-3-geometric-o/p0-current/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">Pass 1</div><div class="nav"><img src="round-3-geometric-o/p1-refined-subtle/lockup-dark.svg" alt="Pass 1"></div><div class="lt"><img src="round-3-geometric-o/p1-refined-subtle/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">Pass 2</div><div class="nav"><img src="round-3-geometric-o/p2-stronger-geometric/lockup-dark.svg" alt="Pass 2"></div><div class="lt"><img src="round-3-geometric-o/p2-stronger-geometric/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">Pass 3</div><div class="nav"><img src="round-3-geometric-o/p3-authoritative/lockup-dark.svg" alt="Pass 3"></div><div class="lt"><img src="round-3-geometric-o/p3-authoritative/lockup-light.svg" alt=""></div></div>
+        <div class="bar"><div class="n">Pass 4</div><div class="nav"><img src="round-3-geometric-o/p4-combined/lockup-dark.svg" alt="Pass 4"></div><div class="lt"><img src="round-3-geometric-o/p4-combined/lockup-light.svg" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="r3-eval" class="rec">
+    <div class="wrap">
+      <p class="label" style="color:var(--teal-l)">Round 3 evaluation</p>
+      <h2>Present pass 4 to Lars</h2>
+      <div class="tile dark" style="border:1px solid #2E3D5A"><img src="round-3-geometric-o/p4-combined/lockup-dark.svg" alt="Pass 4 lockup on navy"></div>
+      <div class="tile light" style="margin-top:10px"><img src="round-3-geometric-o/p4-combined/lockup-light.svg" alt="Pass 4 lockup on light"></div>
+      <div class="grid">
+        <div>
+          <h3>1. Which version best carries the O into the other letters?</h3>
+          <p><strong>Pass 4.</strong> Pass 2 copies the O most literally, but at full squareness the word looks technical. Pass 3 is solid but heavy. Pass 4 keeps the construction and lets the O stay the boldest shape. Pass 1 doesn't carry the O into the other letters at all. It only tidies up.</p>
+          <h3>2. Does the S complement the O?</h3>
+          <p>Yes, in passes 2 to 4. Both letters share the same corners, stroke contrast and cap-line height. In pass 4 the slightly diagonal spine keeps it reading as a natural S rather than a squared &ldquo;5&rdquo;. In pass 1 it doesn't: the S is still the font's round S next to a square O.</p>
+          <h3>3. Does it feel more trustworthy and established?</h3>
+          <p>More than the current version, mainly because it's now consistent: same weight, same curves, even spacing, nothing joined or improvised. To be honest, though, rounded-square letters always carry some engineered, technical character. Pass 4 softens it with lower curve tension and the diagonal S spine, but it is a more &ldquo;built&rdquo; personality than the original Signatur. If Lars wants even more gravitas, pass 3's weight is the next step.</p>
+        </div>
+        <div>
+          <h3>4. Is the spacing consistent?</h3>
+          <p>Yes, by rule rather than by eye: one value per letter side, and no hand-adjusted pairs except the r|S break. The current version's gaps ran from −34 to 110 units with no logic. The fixed-size comparison above is where to judge the rhythm.</p>
+          <h3>5. Are the letters aligned?</h3>
+          <p>Yes. Flat letters sit on 0. Rounds overshoot by 4 to 5 units, which suits squircles, instead of 9 to 12. All lowercase share one x-height, and the h ascender, O, S and i dot all reach the cap line.</p>
+          <h3>6. Does removing the ht join help?</h3>
+          <p>Yes. The old join overlapped the letters by 34 units and was the most visible &ldquo;messy kerning&rdquo; spot. With h and t spaced like every other pair, the end of the word is calm, and nothing in the word draws attention to itself.</p>
+          <h3>7. What should go to Lars?</h3>
+          <p><strong>Pass 4</strong> as the candidate, with <strong>pass 1</strong> beside it as the conservative option, in case he prefers to keep only the O custom.</p>
+          <p class="note" style="margin-top:14px">Before final: hand-check the e terminal and g tail at 16 px, draw the one-colour version, and fine-tune the r|S break by eye in the real header.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider" id="round2-start">
+    <div class="wrap">
+      <span class="round">Round 2</span>
+      <h2>Signatur refinement</h2>
+      <p style="margin-top:8px;max-width:70ch">Kept for reference. Variation 4 (Geometric O Refined) was the starting point for round 3.</p>
+    </div>
+  </section>
+
   <section id="r2">
     <div class="wrap">
       <span class="round">Round 2</span>
